@@ -5,8 +5,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/[...path].ts": {
-      "maxDuration": 30,
-      "includeFiles": "**/*.json"
+      "maxDuration": 30
     },
     "api/amap-proxy.ts": {
       "maxDuration": 15
