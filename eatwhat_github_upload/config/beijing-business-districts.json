@@ -1,0 +1,21 @@
+{
+  "version": "v1.0",
+  "city_center": {
+    "longitude": 116.4074,
+    "latitude": 39.9042
+  },
+  "districts": [
+    { "id": "sanlitun", "name": "三里屯", "longitude": 116.454118, "latitude": 39.935589 },
+    { "id": "cbd", "name": "国贸/CBD", "longitude": 116.4597, "latitude": 39.9097 },
+    { "id": "wangjing", "name": "望京", "longitude": 116.4812, "latitude": 39.9955 },
+    { "id": "zhongguancun", "name": "中关村", "longitude": 116.3165, "latitude": 39.9836 },
+    { "id": "wudaokou", "name": "五道口", "longitude": 116.3377, "latitude": 39.9929 },
+    { "id": "xidan", "name": "西单", "longitude": 116.3741, "latitude": 39.9072 },
+    { "id": "wangfujing", "name": "王府井", "longitude": 116.4124, "latitude": 39.9149 },
+    { "id": "shuangjing", "name": "双井", "longitude": 116.4617, "latitude": 39.8932 },
+    { "id": "heshenghui", "name": "合生汇", "longitude": 116.4803, "latitude": 39.8947 },
+    { "id": "taiyanggong", "name": "太阳宫", "longitude": 116.4474, "latitude": 39.9728 },
+    { "id": "chaoyangjoycity", "name": "朝阳大悦城", "longitude": 116.5195, "latitude": 39.9248 },
+    { "id": "guijie", "name": "簋街/东直门", "longitude": 116.4337, "latitude": 39.9416 }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run prototype:build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/[...path].ts": {
+      "maxDuration": 30
+    },
+    "api/amap-proxy.ts": {
+      "maxDuration": 15
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/_AMapService/:path*",
+      "destination": "/api/amap-proxy?amap_path=:path*"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/debug",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
+}

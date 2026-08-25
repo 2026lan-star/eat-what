@@ -1,0 +1,12 @@
+{
+  "version": "v1.0",
+  "solo_categories": ["快餐简餐", "轻食休闲", "面馆", "咖啡", "茶饮冷饮"],
+  "date_categories": ["日料", "韩餐", "西餐", "咖啡", "烘焙甜品", "海鲜"],
+  "group_categories": ["火锅", "川湘云贵", "中餐综合", "海鲜", "韩餐"],
+  "quick_meal_intents": ["快速解决"],
+  "comfort_categories": ["火锅", "川湘云贵", "京味北方菜", "中餐综合", "快餐简餐"],
+  "treat_categories": ["日料", "西餐", "海鲜", "烘焙甜品", "其他异国料理"],
+  "high_rating_threshold": 4.5,
+  "treat_cost_threshold": 100,
+  "novelty_max_category_count": 6
+}

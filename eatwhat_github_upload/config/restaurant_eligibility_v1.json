@@ -1,0 +1,38 @@
+{
+  "version": "v1.0",
+  "food_top_level_types": ["餐饮服务"],
+  "food_typecode_prefixes": ["05"],
+  "blocked_name_patterns": [
+    "^BROOKS(?:\\s|$|\\()",
+    "^NIKE(?:\\s|$|\\()",
+    "^ADIDAS(?:\\s|$|\\()",
+    "^APPLE\\s*STORE(?:\\s|$|\\()"
+  ],
+  "non_food_business_tags": [
+    "体育用品",
+    "服装",
+    "鞋",
+    "数码",
+    "手机",
+    "购物",
+    "商场",
+    "珠宝",
+    "美妆",
+    "汽车销售"
+  ],
+  "food_business_tags": [
+    "餐厅",
+    "火锅",
+    "烧烤",
+    "料理",
+    "咖啡",
+    "茶饮",
+    "甜品",
+    "面馆",
+    "快餐",
+    "小吃",
+    "烘焙",
+    "汉堡",
+    "奶茶"
+  ]
+}

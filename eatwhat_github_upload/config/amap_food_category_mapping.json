@@ -1,0 +1,43 @@
+{
+  "version": "v0.1",
+  "description": "仅依据高德 POI type 的第一条餐饮路径做归一化；不从名称、图片或标签推断菜系。",
+  "fallback": {
+    "meal_type": "其他餐饮",
+    "category": "其他餐饮"
+  },
+  "l2_rules": {
+    "中餐厅": { "meal_type": "正餐", "category": "中餐综合" },
+    "外国餐厅": { "meal_type": "正餐", "category": "其他异国料理" },
+    "快餐厅": { "meal_type": "快速解决", "category": "快餐简餐" },
+    "休闲餐饮场所": { "meal_type": "快速解决", "category": "轻食休闲" },
+    "咖啡厅": { "meal_type": "咖啡甜品", "category": "咖啡" },
+    "茶艺馆": { "meal_type": "咖啡甜品", "category": "茶饮冷饮" },
+    "冷饮店": { "meal_type": "咖啡甜品", "category": "茶饮冷饮" },
+    "糕饼店": { "meal_type": "咖啡甜品", "category": "烘焙甜品" },
+    "甜品店": { "meal_type": "咖啡甜品", "category": "烘焙甜品" },
+    "餐饮相关场所": { "meal_type": "其他餐饮", "category": "其他餐饮" }
+  },
+  "l3_rules": {
+    "火锅店": { "meal_type": "正餐", "category": "火锅" },
+    "四川菜(川菜)": { "meal_type": "正餐", "category": "川湘云贵" },
+    "湖南菜(湘菜)": { "meal_type": "正餐", "category": "川湘云贵" },
+    "云贵菜": { "meal_type": "正餐", "category": "川湘云贵" },
+    "广东菜(粤菜)": { "meal_type": "正餐", "category": "粤闽菜" },
+    "福建菜": { "meal_type": "正餐", "category": "粤闽菜" },
+    "北京菜": { "meal_type": "正餐", "category": "京味北方菜" },
+    "海鲜酒楼": { "meal_type": "正餐", "category": "海鲜" },
+    "中式素菜馆": { "meal_type": "正餐", "category": "素食清真" },
+    "清真菜馆": { "meal_type": "正餐", "category": "素食清真" },
+    "特色/地方风味餐厅": { "meal_type": "正餐", "category": "地方特色" },
+    "综合酒楼": { "meal_type": "正餐", "category": "中餐综合" },
+    "日本料理": { "meal_type": "正餐", "category": "日料" },
+    "韩国料理": { "meal_type": "正餐", "category": "韩餐" },
+    "西餐厅(综合风味)": { "meal_type": "正餐", "category": "西餐" },
+    "意式菜品餐厅": { "meal_type": "正餐", "category": "西餐" },
+    "德国菜": { "meal_type": "正餐", "category": "西餐" },
+    "美式风味": { "meal_type": "正餐", "category": "西餐" },
+    "其它亚洲菜": { "meal_type": "正餐", "category": "亚洲料理" },
+    "肯德基": { "meal_type": "快速解决", "category": "快餐简餐" },
+    "星巴克咖啡": { "meal_type": "咖啡甜品", "category": "咖啡" }
+  }
+}
