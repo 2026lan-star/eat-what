@@ -1,6 +1,13 @@
-import { appendFile, readFile } from "node:fs/promises";
+import { appendFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { resolve } from "node:path";
+import amapFoodCategoryMappingAsset from "../config/amap_food_category_mapping.json" with { type: "json" };
+import beijingBusinessDistrictsAsset from "../config/beijing-business-districts.json" with { type: "json" };
+import interactionPolicyTaxonomyAsset from "../config/interaction_policy_v1_taxonomy.json" with { type: "json" };
+import restaurantEligibilityAsset from "../config/restaurant_eligibility_v1.json" with { type: "json" };
+import beijingMapDisplayAsset from "../data/beijing_map_display_cache_v1.json" with { type: "json" };
+import rawPoiResponseAsset from "../data/raw_poi_response.json" with { type: "json" };
+import restaurantSemanticProfilesAsset from "../data/restaurant_semantic_profiles_v1.json" with { type: "json" };
+import sanlitunSpatialRecallAsset from "../data/sanlitun_spatial_recall_cache.json" with { type: "json" };
 import { addV1Taxonomy, type V1Restaurant, type V1Taxonomy } from "../src/interaction-policy-v1.ts";
 import { normalizePois, type CategoryMapping, type JsonObject } from "../src/decision-engine.ts";
 import {
@@ -44,8 +51,18 @@ import { decideDiningAgent } from "./agent/dining-agent-policy.ts";
 import { isFreeTextParseRequest, parseFreeTextContext } from "./deepseek-context.ts";
 import { isNextQuestionRequest, selectDeepSeekQuestion } from "./deepseek-question.ts";
 
-const PROJECT_ROOT = process.cwd();
 const PORT = Number(process.env.PROTOTYPE_API_PORT ?? 8788);
+const LOCAL_EVENT_LOG = new URL("../data/prototype_events.ndjson", import.meta.url);
+const BUNDLED_JSON_ASSETS: Readonly<Record<string, unknown>> = Object.freeze({
+  "config/amap_food_category_mapping.json": amapFoodCategoryMappingAsset,
+  "config/beijing-business-districts.json": beijingBusinessDistrictsAsset,
+  "config/interaction_policy_v1_taxonomy.json": interactionPolicyTaxonomyAsset,
+  "config/restaurant_eligibility_v1.json": restaurantEligibilityAsset,
+  "data/beijing_map_display_cache_v1.json": beijingMapDisplayAsset,
+  "data/raw_poi_response.json": rawPoiResponseAsset,
+  "data/restaurant_semantic_profiles_v1.json": restaurantSemanticProfilesAsset,
+  "data/sanlitun_spatial_recall_cache.json": sanlitunSpatialRecallAsset,
+});
 const TEST_LOCATION: DecisionLocation = {
   source: "preset",
   name: "北京三里屯",
@@ -73,7 +90,10 @@ type DisplayFields = {
 type PrototypeRestaurant = V1Restaurant & DisplayFields;
 
 async function readJson<T>(path: string): Promise<T> {
-  return JSON.parse(await readFile(resolve(PROJECT_ROOT, path), "utf8")) as T;
+  if (!Object.hasOwn(BUNDLED_JSON_ASSETS, path)) {
+    throw new Error(`未注册的服务端 JSON 资产：${path}`);
+  }
+  return BUNDLED_JSON_ASSETS[path] as T;
 }
 
 async function readOptionalJson<T>(path: string): Promise<T | null> {
@@ -786,7 +806,7 @@ export async function handlePrototypeRequest(request: IncomingMessage, response:
     if (request.method === "POST" && url.pathname === "/api/events") {
       const event = await bodyJson(request);
       if (process.env.VERCEL !== "1") {
-        await appendFile(resolve(PROJECT_ROOT, "data/prototype_events.ndjson"), `${JSON.stringify(event)}\n`, "utf8");
+        await appendFile(LOCAL_EVENT_LOG, `${JSON.stringify(event)}\n`, "utf8");
       }
       return json(response, 202, { ok: true });
     }
