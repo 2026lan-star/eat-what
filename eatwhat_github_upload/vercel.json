@@ -6,10 +6,7 @@
   "functions": {
     "api/[...path].ts": {
       "maxDuration": 30,
-      "includeFiles": [
-        "config/**",
-        "data/*.json"
-      ]
+      "includeFiles": "**/*.json"
     },
     "api/amap-proxy.ts": {
       "maxDuration": 15
